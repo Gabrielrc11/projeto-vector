@@ -5,6 +5,7 @@
 #include <cassert>           // assert()
 #include <iostream>          // std::cout, std::endl
 #include <initializer_list>  // std::initializer_list
+#include <memory>            // std::unique_ptr
 
 /// Sequence container namespace.
 namespace sc {
@@ -38,7 +39,11 @@ public:
 
   //=== [I] SPECIAL MEMBERS (6 OF THEM)
   // Constructors: 4 types
-  explicit vector(size_type cp = 0) {}
+  explicit vector(size_type cp = 0) {
+    m_end = 0;
+    m_capacity = 0;
+    m_storage = nullptr;
+  }
   vector(const vector&);
   vector(const std::initializer_list<T>& il) {}
   template <typename InputItr>
@@ -56,9 +61,18 @@ public:
   const_iterator cend() const;
 
   // [III] Capacity
-  [[nodiscard]] bool empty() const;
-  [[nodiscard]] size_type size() const;
-  [[nodiscard]] size_type capacity() const;
+  [[nodiscard]] bool empty() const {
+    if (m_end == 0) {
+      return true;
+    }
+    return false;
+  }
+  [[nodiscard]] size_type size() const {
+    return m_end;
+  }
+  [[nodiscard]] size_type capacity() const {
+    return m_capacity;
+  }
 
   // [IV] Modifiers
   void clear();
@@ -127,9 +141,9 @@ public:
 private:
   [[nodiscard]] bool full() const;
 
-  size_type m_end;       //!< The list's current size.
-  size_type m_capacity;  //!< The list's storage capacity.
-  T* m_storage;          //!< The list's data storage area.
+  size_type m_end;                  //!< The list's current size.
+  size_type m_capacity;             //!< The list's storage capacity.
+  std::unique_ptr<T[]> m_storage;   //!< The list's data storage area.
 };
 
 // [VI] Operators
