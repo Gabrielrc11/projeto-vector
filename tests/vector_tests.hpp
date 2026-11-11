@@ -36,7 +36,7 @@
 // Size method
 #define SIZE YES
 // Clear method
-#define CLEAR NO
+#define CLEAR YES
 // Push back method
 #define PUSH_BACK NO
 // Pop back method
