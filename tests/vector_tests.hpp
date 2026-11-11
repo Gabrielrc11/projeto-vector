@@ -40,7 +40,7 @@
 // Push back method
 #define PUSH_BACK YES
 // Pop back method
-#define POP_BACK NO
+#define POP_BACK YES
 // Reference front, as in vec.front() = 3;
 #define REF_FRONT NO
 // Const front, as in x = vec.front();
