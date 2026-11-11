@@ -34,7 +34,7 @@
 // Initializer list assignment, as in vector<int> vec = { 1, 2, 3 };
 #define INITIALISZER_ASSIGNMENT YES
 // Size method
-#define SIZE NO
+#define SIZE YES
 // Clear method
 #define CLEAR NO
 // Push back method

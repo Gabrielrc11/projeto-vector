@@ -170,9 +170,18 @@ public:
   }
 
   // [IV] Modifiers
-  void clear();
-  void push_back(const_reference);
-  void pop_back();
+  void clear() {
+    m_end = 0;
+  }
+  void push_back(const_reference value) {
+    m_end++;
+    m_capacity++;
+    m_storage = std::make_unique<T[]>(m_capacity);
+    m_storage[m_end - 1] = value;
+  }
+  void pop_back() {
+    m_end--;
+  }
 
   // Insert, 6 versions.
   iterator insert(iterator pos, const_reference value);
