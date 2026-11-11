@@ -174,13 +174,20 @@ public:
     m_end = 0;
   }
   void push_back(const_reference value) {
-    m_end++;
-    m_capacity++;
-    m_storage = std::make_unique<T[]>(m_capacity);
-    m_storage[m_end - 1] = value;
+    if (m_end == m_capacity) {
+      size_type new_capacity = (m_capacity == 0) ? 1 : ++m_capacity;
+      m_capacity = new_capacity;
+
+      auto new_storage = std::make_unique<T[]>(new_capacity);
+      std::move(m_storage.get(), m_storage.get() + m_end, new_storage.get());
+      m_storage = std::move(new_storage);
+    }
+    m_storage[m_end++] = value;
   }
   void pop_back() {
     m_end--;
+    m_capacity--;
+    m_storage = std::make_unique<T[]>(m_capacity);
   }
 
   // Insert, 6 versions.
