@@ -6,6 +6,8 @@
 #include <iostream>          // std::cout, std::endl
 #include <initializer_list>  // std::initializer_list
 #include <memory>            // std::unique_ptr
+#include <cstddef>           // std::ptrdiff_t
+#include <iterator>          // std::random_access_iterator_tag, std::distance
 
 /// Sequence container namespace.
 namespace sc {
@@ -32,10 +34,68 @@ public:
   using const_reference = const T&;  //!< Const ref to a value in the container.
 
   //!< The iterator, instantiated from a template class.
-  class iterator {};
+  class iterator {
+  public:
+    using iterator_category = std::random_access_iterator_tag;
+    using value_type = T;
+    using difference_type = std::ptrdiff_t;
+    using pointer = T*;
+    using reference = T&;
+
+    iterator(pointer ptr = nullptr) : m_ptr{ ptr } {}
+
+    reference operator*() const { return *m_ptr; }
+    pointer operator->() const { return m_ptr; }
+
+    iterator& operator++() { ++m_ptr; return *this; }                         // ++it
+    iterator operator++(int) { iterator tmp{ *this }; ++m_ptr; return tmp; }  // it++
+    iterator& operator--() { --m_ptr; return *this; }
+    iterator operator--(int) { iterator tmp{ *this }; --m_ptr; return tmp; }
+
+    iterator& operator+=(difference_type n) { m_ptr += n; return *this; }
+    iterator& operator-=(difference_type n) { m_ptr -= n; return *this; }
+    iterator operator+(difference_type n) const { return iterator{ m_ptr + n }; }
+    iterator operator-(difference_type n) const { return iterator{ m_ptr - n }; }
+    difference_type operator-(const iterator& other) const { return m_ptr - other.m_ptr; }
+
+    bool operator==(const iterator& other) const { return m_ptr == other.m_ptr; }
+    bool operator!=(const iterator& other) const { return m_ptr != other.m_ptr; }
+
+  private:
+    pointer m_ptr;  //!< Pointer to the current element in the vector.
+  };
 
   //!< The const_iterator, instantiated from a template class.
-  class const_iterator {};
+  class const_iterator {
+  public:
+    using iterator_category = std::random_access_iterator_tag;
+    using value_type = T;
+    using difference_type = std::ptrdiff_t;
+    using pointer = const T*;
+    using reference = const T&;
+
+    const_iterator(pointer ptr = nullptr) : m_ptr{ ptr } {}
+
+    reference operator*() const { return *m_ptr; }
+    pointer operator->() const { return m_ptr; }
+
+    const_iterator& operator++() { ++m_ptr; return *this; }
+    const_iterator operator++(int) { const_iterator tmp{ *this }; ++m_ptr; return tmp; }
+    const_iterator& operator--() { --m_ptr; return *this; }
+    const_iterator operator--(int) { const_iterator tmp{ *this }; --m_ptr; return tmp; }
+
+    const_iterator& operator+=(difference_type n) { m_ptr += n; return *this; }
+    const_iterator& operator-=(difference_type n) { m_ptr -= n; return *this; }
+    const_iterator operator+(difference_type n) const { return const_iterator{ m_ptr + n }; }
+    const_iterator operator-(difference_type n) const { return const_iterator{ m_ptr - n }; }
+    difference_type operator-(const const_iterator& other) const { return m_ptr - other.m_ptr; }
+
+    bool operator==(const const_iterator& other) const { return m_ptr == other.m_ptr; }
+    bool operator!=(const const_iterator& other) const { return m_ptr != other.m_ptr; }
+
+  private:
+    pointer m_ptr;  //!< Pointer to the current element in the vector.
+  };
 
   //=== [I] SPECIAL MEMBERS (6 OF THEM)
   // Constructors: 4 types
@@ -55,7 +115,13 @@ public:
     }
   }
   template <typename InputItr>
-  vector(InputItr, InputItr);
+  vector(InputItr first, InputItr last) {
+    m_end = std::distance(first, last);
+    m_capacity = m_end;
+    m_storage = std::make_unique<T[]>(m_capacity);
+
+    std::copy(first, last, m_storage.get());
+  }
   // Destructor
   virtual ~vector() {}
   // Assignment operator: 2 versions
@@ -63,10 +129,18 @@ public:
   vector& operator=(std::initializer_list<T> il);
 
   //=== [II] ITERATORS
-  iterator begin();
-  iterator end();
-  const_iterator cbegin() const;
-  const_iterator cend() const;
+  iterator begin() {
+    return m_storage.get();
+  };
+  iterator end() {
+    return m_storage.get() + m_end;
+  };
+  const_iterator cbegin() const {
+    return m_storage.get();
+  };
+  const_iterator cend() const {
+    return m_storage.get() + m_end;
+  };
 
   // [III] Capacity
   [[nodiscard]] bool empty() const {
