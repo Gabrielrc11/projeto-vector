@@ -131,7 +131,14 @@ public:
   // Destructor
   virtual ~vector() {}
   // Assignment operator: 2 versions
-  vector& operator=(const vector&);
+  vector& operator=(const vector& il) {
+    m_end = il.m_end;
+    m_capacity = il.m_capacity;
+    m_storage = std::make_unique<T[]>(m_capacity); // Allocating memory for the vector.
+    std::copy(il.m_storage.get(), il.m_storage.get() + il.m_end, m_storage.get());
+
+    return *this;
+  }
   vector& operator=(std::initializer_list<T> il);
 
   //=== [II] ITERATORS
