@@ -40,12 +40,20 @@ public:
   //=== [I] SPECIAL MEMBERS (6 OF THEM)
   // Constructors: 4 types
   explicit vector(size_type cp = 0) {
-    m_end = 0;
-    m_capacity = 0;
-    m_storage = nullptr;
+    m_end = cp;
+    m_capacity = cp;
+    m_storage = std::make_unique<T[]>(cp); // Allocating memory for the vector.
   }
   vector(const vector&);
-  vector(const std::initializer_list<T>& il) {}
+  vector(const std::initializer_list<T>& il) {
+    m_end = std::size(il);
+    m_capacity = std::size(il);
+    m_storage = std::make_unique<T[]>(m_capacity); // Allocating memory for the vector.
+
+    for (size_type i = 0; i < m_end; i++) {
+      m_storage[i] = il.begin()[i];
+    }
+  }
   template <typename InputItr>
   vector(InputItr, InputItr);
   // Destructor
@@ -109,8 +117,12 @@ public:
   const_reference back() const;
   reference front();
   reference back();
-  const_reference operator[](size_type idx) const {}
-  reference operator[](size_type idx) {}
+  const_reference operator[](size_type idx) const {
+    return m_storage[idx];
+  }
+  reference operator[](size_type idx) {
+    return m_storage[idx];
+  }
   const_reference at(size_type) const;
   reference at(size_type);
   pointer data();
