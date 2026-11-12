@@ -48,7 +48,7 @@
 // Reference back, as in vec.back() = 3;
 #define REF_BACK YES
 // Const back, as in x = vec.back();
-#define CONST_BACK NO
+#define CONST_BACK YES
 // Assign `count` elements with `value` to the vector: vec.assign(3,value);
 #define ASSIGN_COUNT_VALUES NO
 // Const index access operator, as in x = vec[3];
