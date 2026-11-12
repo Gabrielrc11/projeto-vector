@@ -44,7 +44,7 @@
 // Reference front, as in vec.front() = 3;
 #define REF_FRONT YES
 // Const front, as in x = vec.front();
-#define CONST_FRONT NO
+#define CONST_FRONT YES
 // Reference back, as in vec.back() = 3;
 #define REF_BACK NO
 // Const back, as in x = vec.back();
