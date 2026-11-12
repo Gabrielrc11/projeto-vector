@@ -208,16 +208,32 @@ public:
   void assign(InputItr first, InputItr last);
 
   // Erase, 4 versions.
-  iterator erase(iterator pos);
+  iterator erase(iterator pos) {
+    std::copy(pos + 1, end(), pos);
+    --m_end;
+    return pos;
+  }
   iterator erase(iterator first, iterator last);
-  iterator erase(const_iterator pos);
+  iterator erase(const_iterator pos) {
+    std::copy(pos + 1, cend(), pos);
+    --m_end;
+    return pos;
+  }
   iterator erase(const_iterator first, const_iterator last);
 
   // [V] Element access
-  const_reference front() const;
-  const_reference back() const;
-  reference front();
-  reference back();
+  const_reference front() const {
+    return m_storage[0];
+  }
+  const_reference back() const {
+    return m_storage[m_end - 1];
+  }
+  reference front() {
+    return m_storage[0];
+  }
+  reference back() {
+    return m_storage[m_end - 1];
+  }
   const_reference operator[](size_type idx) const {
     return m_storage[idx];
   }
