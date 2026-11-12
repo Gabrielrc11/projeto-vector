@@ -69,7 +69,7 @@
 // Equality operator
 #define EQUAL_OP YES
 // Different operator
-#define DIFFERENT_OP NO
+#define DIFFERENT_OP YES
 // Insert a single values before pos
 #define INSERT_SINGLE_VALUE NO
 // Insert a range of elements before pos
