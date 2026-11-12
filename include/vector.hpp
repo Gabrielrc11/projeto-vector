@@ -247,8 +247,18 @@ public:
   reference operator[](size_type idx) {
     return m_storage[idx];
   }
-  const_reference at(size_type) const;
-  reference at(size_type);
+  const_reference at(size_type idx) const {
+    if (idx >= m_end) {
+      throw std::out_of_range("Index out of range");
+    }
+    return m_storage[idx];
+  }
+  reference at(size_type idx) {
+    if (idx >= m_end) {
+      throw std::out_of_range("Index out of range");
+    }
+    return m_storage[idx];
+  }
   pointer data();
   const_reference data() const;
 
