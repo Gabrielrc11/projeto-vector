@@ -308,9 +308,21 @@ private:
 
 // [VI] Operators
 template <typename T>
-bool operator==(const vector<T>&, const vector<T>&);
+bool operator==(const vector<T>& v1, const vector<T>& v2) {
+  if (v1.size() != v2.size()) {
+    return false;
+  }
+  for (auto i = 0u; i < v1.size(); ++i) { // 0u is an unsigned integer literal, which is appropriate for indexing into a vector.
+    if (v1[i] != v2[i]) {
+      return false;
+    }
+  }
+  return true;
+}
 template <typename T>
-bool operator!=(const vector<T>&, const vector<T>&);
+bool operator!=(const vector<T>& v1, const vector<T>& v2) {
+  return !(v1 == v2);
+}
 
 }  // namespace sc.
 

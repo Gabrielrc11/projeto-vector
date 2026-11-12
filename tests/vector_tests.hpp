@@ -67,7 +67,7 @@
 // currently stored.
 #define SHRINK YES
 // Equality operator
-#define EQUAL_OP NO
+#define EQUAL_OP YES
 // Different operator
 #define DIFFERENT_OP NO
 // Insert a single values before pos
