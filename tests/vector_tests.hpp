@@ -50,7 +50,7 @@
 // Const back, as in x = vec.back();
 #define CONST_BACK YES
 // Assign `count` elements with `value` to the vector: vec.assign(3,value);
-#define ASSIGN_COUNT_VALUES NO
+#define ASSIGN_COUNT_VALUES YES
 // Const index access operator, as in x = vec[3];
 #define CONST_INDEX_OP NO
 // Reference index access operator, as in vec[3] = x;

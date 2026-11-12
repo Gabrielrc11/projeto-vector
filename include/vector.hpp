@@ -202,7 +202,14 @@ public:
   void shrink_to_fit();
 
   // Assign, 3 versions.
-  void assign(size_type count, const_reference value);
+  void assign(size_type count, const_reference value) {
+    if (count > m_capacity) {
+      m_capacity = count;
+      m_storage = std::make_unique<T[]>(m_capacity);
+    }
+    m_end = count;
+    std::fill(m_storage.get(), m_storage.get() + count, value);
+  }
   void assign(const std::initializer_list<T>& ilist);
   template <typename InputItr>
   void assign(InputItr first, InputItr last);
