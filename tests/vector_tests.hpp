@@ -58,7 +58,7 @@
 // Const index access operator with bounds check, as in x = vec.at(3);
 #define CONST_AT_INDEX YES
 // Reference index access operator with bounds check, as in vec.at(3) = x;
-#define REF_AT_INDEX NO
+#define REF_AT_INDEX YES
 // Reserve methos, that increases the vector storage capacity explicitly.
 #define RESERVE NO
 // Storage capacity of the vector.
