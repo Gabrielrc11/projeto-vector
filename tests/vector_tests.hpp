@@ -65,7 +65,7 @@
 #define CAPACITY YES
 // Shrink storage memory so that the capacity is the same as the # of elements
 // currently stored.
-#define SHRINK NO
+#define SHRINK YES
 // Equality operator
 #define EQUAL_OP NO
 // Different operator

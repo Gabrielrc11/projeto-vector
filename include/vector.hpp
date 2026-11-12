@@ -206,7 +206,14 @@ public:
       m_capacity = capacity;
     }
   };
-  void shrink_to_fit();
+  void shrink_to_fit() {
+    if (m_end < m_capacity) {
+      auto new_storage = std::make_unique<T[]>(m_end);
+      std::copy(m_storage.get(), m_storage.get() + m_end, new_storage.get());
+      m_storage = std::move(new_storage);
+      m_capacity = m_end;
+    }
+  }
 
   // Assign, 3 versions.
   void assign(size_type count, const_reference value) {
