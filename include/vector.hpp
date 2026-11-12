@@ -198,7 +198,14 @@ public:
   iterator insert(iterator pos, const std::initializer_list<value_type>& ilist);
   iterator insert(const_iterator pos, const std::initializer_list<value_type>& ilist);
 
-  void reserve(size_type);
+  void reserve(size_type capacity) {
+    if (capacity > m_capacity) {
+      auto new_storage = std::make_unique<T[]>(capacity);
+      std::copy(m_storage.get(), m_storage.get() + m_end, new_storage.get());
+      m_storage = std::move(new_storage);
+      m_capacity = capacity;
+    }
+  };
   void shrink_to_fit();
 
   // Assign, 3 versions.

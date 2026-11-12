@@ -60,7 +60,7 @@
 // Reference index access operator with bounds check, as in vec.at(3) = x;
 #define REF_AT_INDEX YES
 // Reserve methos, that increases the vector storage capacity explicitly.
-#define RESERVE NO
+#define RESERVE YES
 // Storage capacity of the vector.
 #define CAPACITY NO
 // Shrink storage memory so that the capacity is the same as the # of elements
