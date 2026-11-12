@@ -62,7 +62,7 @@
 // Reserve methos, that increases the vector storage capacity explicitly.
 #define RESERVE YES
 // Storage capacity of the vector.
-#define CAPACITY NO
+#define CAPACITY YES
 // Shrink storage memory so that the capacity is the same as the # of elements
 // currently stored.
 #define SHRINK NO
