@@ -54,7 +54,7 @@
 // Const index access operator, as in x = vec[3];
 #define CONST_INDEX_OP YES
 // Reference index access operator, as in vec[3] = x;
-#define REF_INDEX_OP NO
+#define REF_INDEX_OP YES
 // Const index access operator with bounds check, as in x = vec.at(3);
 #define CONST_AT_INDEX NO
 // Reference index access operator with bounds check, as in vec.at(3) = x;
