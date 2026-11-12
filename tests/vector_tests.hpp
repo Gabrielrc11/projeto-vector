@@ -52,7 +52,7 @@
 // Assign `count` elements with `value` to the vector: vec.assign(3,value);
 #define ASSIGN_COUNT_VALUES YES
 // Const index access operator, as in x = vec[3];
-#define CONST_INDEX_OP NO
+#define CONST_INDEX_OP YES
 // Reference index access operator, as in vec[3] = x;
 #define REF_INDEX_OP NO
 // Const index access operator with bounds check, as in x = vec.at(3);
