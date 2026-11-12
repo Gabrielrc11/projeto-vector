@@ -46,7 +46,7 @@
 // Const front, as in x = vec.front();
 #define CONST_FRONT YES
 // Reference back, as in vec.back() = 3;
-#define REF_BACK NO
+#define REF_BACK YES
 // Const back, as in x = vec.back();
 #define CONST_BACK NO
 // Assign `count` elements with `value` to the vector: vec.assign(3,value);
