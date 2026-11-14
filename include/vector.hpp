@@ -139,7 +139,14 @@ public:
 
     return *this;
   }
-  vector& operator=(std::initializer_list<T> il);
+  vector& operator=(std::initializer_list<T> il) {
+    m_end = il.size();
+    m_capacity = il.size();
+    m_storage = std::make_unique<T[]>(m_capacity);
+    std::copy(il.begin(), il.end(), m_storage.get());
+
+    return *this;
+  }
 
   //=== [II] ITERATORS
   iterator begin() {
@@ -207,7 +214,9 @@ public:
     ++m_end;
     return pos;
   }
-  iterator insert(const_iterator pos, const_reference value);
+  iterator insert(const_iterator pos, const_reference value) {
+    return insert(begin() + (pos - cbegin()), value);
+  }
   template <typename InputItr>
   iterator insert(iterator pos, InputItr first, InputItr last) {
     size_type dest = pos - begin();
@@ -229,7 +238,9 @@ public:
     return pos;
   }
   template <typename InputItr>
-  iterator insert(const_iterator pos, InputItr first, InputItr last);
+  iterator insert(const_iterator pos, InputItr first, InputItr last) {
+    return insert(begin() + (pos - cbegin()), first, last);
+  }
   iterator insert(iterator pos, const std::initializer_list<value_type>& ilist) {
     size_type dest = pos - begin();
     size_type count = std::size(ilist);
@@ -249,7 +260,9 @@ public:
     m_end += count;
     return pos;
   }
-  iterator insert(const_iterator pos, const std::initializer_list<value_type>& ilist);
+  iterator insert(const_iterator pos, const std::initializer_list<value_type>& ilist) {
+    return insert(begin() + (pos - cbegin()), ilist);
+  }
 
   void reserve(size_type capacity) {
     if (capacity > m_capacity) {
@@ -277,9 +290,19 @@ public:
     m_end = count;
     std::fill(m_storage.get(), m_storage.get() + count, value);
   }
-  void assign(const std::initializer_list<T>& ilist);
+  void assign(const std::initializer_list<T>& ilist) {
+    assign(ilist.begin(), ilist.end());
+  }
   template <typename InputItr>
-  void assign(InputItr first, InputItr last);
+  void assign(InputItr first, InputItr last) {
+    size_type count = std::distance(first, last);
+    if (count > m_capacity) {
+      m_capacity = count;
+      m_storage = std::make_unique<T[]>(m_capacity);
+    }
+    std::copy(first, last, m_storage.get());
+    m_end = count;
+  }
 
   // Erase, 4 versions.
   iterator erase(iterator pos) {
@@ -297,7 +320,9 @@ public:
     --m_end;
     return pos;
   }
-  iterator erase(const_iterator first, const_iterator last);
+  iterator erase(const_iterator first, const_iterator last) {
+    return erase(begin() + (first - cbegin()), begin() + (last - cbegin()));
+  }
 
   // [V] Element access
   const_reference front() const {
@@ -330,8 +355,12 @@ public:
     }
     return m_storage[idx];
   }
-  pointer data();
-  const_reference data() const;
+  pointer data() {
+    return m_storage.get();
+  }
+  const T* data() const {
+    return m_storage.get();
+  }
 
   // [VII] Friend functions.
   friend std::ostream& operator<<(std::ostream& os, const vector<T>& vec) {
@@ -356,7 +385,9 @@ public:
   }
 
 private:
-  [[nodiscard]] bool full() const;
+  [[nodiscard]] bool full() const {
+    return m_end == m_capacity;
+  }
 
   size_type m_end;                  //!< The list's current size.
   size_type m_capacity;             //!< The list's storage capacity.
