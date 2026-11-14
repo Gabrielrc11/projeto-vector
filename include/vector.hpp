@@ -230,7 +230,25 @@ public:
   }
   template <typename InputItr>
   iterator insert(const_iterator pos, InputItr first, InputItr last);
-  iterator insert(iterator pos, const std::initializer_list<value_type>& ilist);
+  iterator insert(iterator pos, const std::initializer_list<value_type>& ilist) {
+    size_type dest = pos - begin();
+    size_type count = std::size(ilist);
+
+    if (m_end + count > m_capacity) {
+      size_type new_capacity = (m_capacity == 0) ? count : m_capacity + count;
+      m_capacity = new_capacity;
+
+      auto new_storage = std::make_unique<T[]>(new_capacity);
+      std::copy(m_storage.get(), m_storage.get() + m_end, new_storage.get());
+      m_storage = std::move(new_storage);
+    }
+
+    pos = begin() + dest;
+    std::copy_backward(pos, end(), end() + count);
+    std::copy(ilist.begin(), ilist.end(), pos);
+    m_end += count;
+    return pos;
+  }
   iterator insert(const_iterator pos, const std::initializer_list<value_type>& ilist);
 
   void reserve(size_type capacity) {
