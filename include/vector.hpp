@@ -60,6 +60,12 @@ public:
 
     bool operator==(const iterator& other) const { return m_ptr == other.m_ptr; }
     bool operator!=(const iterator& other) const { return m_ptr != other.m_ptr; }
+    bool operator<(const iterator& other) const { return m_ptr < other.m_ptr; }
+    bool operator>(const iterator& other) const { return m_ptr > other.m_ptr; }
+    bool operator<=(const iterator& other) const { return m_ptr <= other.m_ptr; }
+    bool operator>=(const iterator& other) const { return m_ptr >= other.m_ptr; }
+
+    friend iterator operator+(difference_type n, const iterator& it) { return iterator{ it.m_ptr + n }; }
 
   private:
     pointer m_ptr;  //!< Pointer to the current element in the vector.
@@ -92,6 +98,12 @@ public:
 
     bool operator==(const const_iterator& other) const { return m_ptr == other.m_ptr; }
     bool operator!=(const const_iterator& other) const { return m_ptr != other.m_ptr; }
+    bool operator<(const const_iterator& other) const { return m_ptr < other.m_ptr; }
+    bool operator>(const const_iterator& other) const { return m_ptr > other.m_ptr; }
+    bool operator<=(const const_iterator& other) const { return m_ptr <= other.m_ptr; }
+    bool operator>=(const const_iterator& other) const { return m_ptr >= other.m_ptr; }
+
+    friend const_iterator operator+(difference_type n, const const_iterator& it) { return const_iterator{ it.m_ptr + n }; }
 
   private:
     pointer m_ptr;  //!< Pointer to the current element in the vector.
