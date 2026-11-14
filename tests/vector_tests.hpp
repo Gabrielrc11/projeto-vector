@@ -71,7 +71,7 @@
 // Different operator
 #define DIFFERENT_OP YES
 // Insert a single values before pos
-#define INSERT_SINGLE_VALUE NO
+#define INSERT_SINGLE_VALUE YES
 // Insert a range of elements before pos
 #define INSERT_RANGE NO
 // Insert a initializer list of elements before pos

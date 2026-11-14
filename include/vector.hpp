@@ -189,7 +189,24 @@ public:
   }
 
   // Insert, 6 versions.
-  iterator insert(iterator pos, const_reference value);
+  iterator insert(iterator pos, const_reference value){
+    size_type dest = pos - begin();
+
+    if (m_end == m_capacity) {
+      size_type new_capacity = (m_capacity == 0) ? 1 : m_capacity + 1;
+      m_capacity = new_capacity;
+
+      auto new_storage = std::make_unique<T[]>(new_capacity);
+      std::copy(m_storage.get(), m_storage.get() + m_end, new_storage.get());
+      m_storage = std::move(new_storage);
+    }
+
+    pos = begin() + dest;
+    std::copy_backward(pos, end(), end() + 1);
+    *pos = value;
+    ++m_end;
+    return pos;
+  }
   iterator insert(const_iterator pos, const_reference value);
   template <typename InputItr>
   iterator insert(iterator pos, InputItr first, InputItr last);
