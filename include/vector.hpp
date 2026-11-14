@@ -287,7 +287,11 @@ public:
     --m_end;
     return pos;
   }
-  iterator erase(iterator first, iterator last);
+  iterator erase(iterator first, iterator last) {
+    std::copy(last, end(), first);
+    m_end = m_end - std::distance(first, last);
+    return first;
+  }
   iterator erase(const_iterator pos) {
     std::copy(pos + 1, cend(), pos);
     --m_end;

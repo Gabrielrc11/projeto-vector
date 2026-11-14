@@ -77,7 +77,7 @@
 // Insert a initializer list of elements before pos
 #define INSERT_INITIALIZER YES
 // Erase a range of elements begining at pos
-#define ERASE_RANGE NO
+#define ERASE_RANGE YES
 // Erase a single values at pos
 #define ERASE_SINGLE_VALUE NO
 
